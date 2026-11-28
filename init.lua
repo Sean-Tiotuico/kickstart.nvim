@@ -108,6 +108,13 @@ do
 
   -- Make line numbers default
   vim.o.number = true
+  vim.o.relativenumber = true  -- relative numbers on other lines (handy for 7j, 12dd)
+
+  vim.o.expandtab = true       -- Tab key inserts spaces
+  vim.o.shiftwidth = 4         -- indent size for >>, ==, and auto-indent
+  vim.o.tabstop = 4            -- how wide an existing tab character looks
+  vim.o.softtabstop = 4        -- how far Tab/Backspace moves while typing
+  vim.o.smartindent = true     -- smarter indenting on new lines
   -- You can also add relative line numbers, to help with jumping.
   --  Experiment for yourself to see if you like it!
   -- vim.o.relativenumber = true
@@ -171,6 +178,22 @@ do
   -- instead raise a dialog asking if you wish to save the current file(s)
   -- See `:help 'confirm'`
   vim.o.confirm = true
+  vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'c', 'cpp', 'python', 'html', 'css', 'javascript', 'lua' },
+  callback = function()
+    pcall(vim.treesitter.start)
+  end,
+})
+  vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'python',
+  callback = function()
+    vim.bo.expandtab = true
+    vim.bo.shiftwidth = 4
+    vim.bo.tabstop = 4
+    vim.bo.softtabstop = 4
+  end,
+})
+
 end
 
 -- ============================================================
@@ -735,7 +758,7 @@ do
   local servers = {
     -- clangd = {},
     -- gopls = {},
-    -- pyright = {},
+    pyright = {},
     -- tsc = {},
     --
     -- Some languages (like rust) have entire language plugins that can be useful:
